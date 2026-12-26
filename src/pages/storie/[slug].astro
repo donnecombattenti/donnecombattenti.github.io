@@ -19,7 +19,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { story } = Astro.props;
-const { title, subtitle, period, excerpt, cover, coverAlt, timeline, media, sources } = story.data;
+const { title, period, excerpt, cover, coverAlt, timeline, media, sources } = story.data;
 const { Content } = await render(story);
 const hasBody = Boolean(story.body?.trim());
 
@@ -41,7 +41,6 @@ const section = Object.fromEntries(sections.map((s) => [s.id, s]));
         <div class="story__heading">
           <p class="eyebrow">{period}</p>
           <h1 class="story__title grunge">{title}</h1>
-          {subtitle && <p class="caps">{subtitle}</p>}
           <p class="lead story__excerpt">{excerpt}</p>
         </div>
         <TornPhoto

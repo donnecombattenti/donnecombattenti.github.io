@@ -7,7 +7,6 @@ const stories = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      subtitle: z.string().optional(),
       period: z.string(),
       excerpt: z.string(),
       cover: image().optional(),
