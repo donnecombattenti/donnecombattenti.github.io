@@ -191,6 +191,27 @@ const section = Object.fromEntries(sections.map((s) => [s.id, s]));
     font-size: var(--text-h3);
   }
 
+  .story__body :global(:is(ul, ol)) {
+    display: grid;
+    gap: var(--space-sm);
+    padding-left: 1.5em;
+  }
+
+  .story__body :global(li > p + p) {
+    margin-top: var(--space-xs);
+  }
+
+  .story__body :global(summary) {
+    font-family: var(--font-display);
+    font-size: var(--text-caps);
+    color: var(--color-red);
+    cursor: pointer;
+  }
+
+  .story__body :global(details[open] > summary) {
+    margin-bottom: var(--space-sm);
+  }
+
   .story__footer {
     padding-bottom: var(--space-xl);
   }
